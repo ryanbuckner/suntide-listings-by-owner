@@ -88,31 +88,6 @@
         "image": "https://ryanbuckner.github.io/suntide-listings-by-owner/social-card.png",
         "creator": { "@id": "https://ryanbuckner.github.io/suntide-listings-by-owner/#org" },
         "isPartOf": { "@id": "https://ryanbuckner.github.io/suntide-listings-by-owner/#website" }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Is this run by Suntide Island Beach Club?",
-            "acceptedAnswer": { "@type": "Answer", "text": "No. This is an unofficial tool made by an owner. It is not run by Suntide Island Beach Club, and it does not overlap with the Suntide Office's own listings." }
-          },
-          {
-            "@type": "Question",
-            "name": "What does this tool do?",
-            "acceptedAnswer": { "@type": "Answer", "text": "It lists weeks that owners have posted for sale or rent in the Suntide Owners Group on Facebook, so you can find a unit and week that fits, then message the owner directly." }
-          },
-          {
-            "@type": "Question",
-            "name": "Why are there no prices or years listed?",
-            "acceptedAnswer": { "@type": "Answer", "text": "A week for sale is owned every year, and a week for rent shows the next time it comes up. Price is worked out directly with the owner on Facebook, so none is listed here." }
-          },
-          {
-            "@type": "Question",
-            "name": "How do I contact an owner?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Each listing has a Message button that opens Facebook Messenger with that owner." }
-          }
-        ]
       }
     ]
   }
@@ -134,54 +109,12 @@
     iframe { display: block; width: 100%; height: 100vh; height: 100dvh; border: 0; background: var(--paper); }
     iframe[hidden] { display: none; }
 
-    .coming-soon { display: grid; place-items: center; min-height: 60vh; padding: 2.5rem 1.5rem; text-align: center; }
-    .coming-soon p { max-width: 36rem; color: var(--ink-soft); font-size: 1.125rem; }
-
-    .about { width: min(100% - 2.5rem, 46rem); margin: 0 auto; padding: 3.5rem 0 4rem; }
-    .about h1 { font-size: clamp(1.6rem, 4vw, 2.2rem); line-height: 1.15; letter-spacing: -0.01em; margin: 0 0 1rem; text-wrap: balance; color: var(--ink); }
-    .about h2 { font-size: 1.3rem; line-height: 1.2; margin: 2.5rem 0 0.75rem; color: var(--ink); }
-    .about h3 { font-size: 1.1rem; margin: 1.4rem 0 0.35rem; color: var(--ink); }
-    .about p { margin: 0 0 0.85rem; color: var(--ink-soft); max-width: 68ch; text-wrap: pretty; }
-    .about .checked { color: var(--ink-soft); font-size: 1rem; }
-    .about a { color: var(--teal-dark); }
-    .about a:focus-visible, .fine a:focus-visible { outline: 3px solid var(--teal-dark); outline-offset: 3px; }
-    .fine { margin-top: 2.5rem; font-size: 1rem; color: var(--ink-soft); }
-    .fine p { color: var(--ink-soft); }
-    .fine a { display: inline-block; min-height: 48px; line-height: 48px; }
   </style>
 </head>
 <body>
   <div id="app-holder">
     <iframe id="app" title="Suntide weeks for sale and for rent by owner" allow="autoplay; fullscreen" hidden></iframe>
-    <div id="coming-soon" class="coming-soon" hidden>
-      <p>This page is almost ready. The listings tool is being connected, check back soon.</p>
-    </div>
   </div>
-
-  <main class="about">
-    <h1>Find a week at Suntide</h1>
-    <p>This free tool lists weeks that Suntide Island Beach Club owners have posted for sale or rent in the Suntide Owners Group on Facebook, all in one place. Pick weeks for sale or weeks for rent, then filter by week, unit or number of bedrooms. Each listing has a Message button that opens Facebook Messenger with that owner.</p>
-    <p>It's a listing board, not a booking site. Owners handle price, availability and any paperwork directly with you on Facebook.</p>
-
-    <h2>Weeks</h2>
-    <p class="checked">As of <time datetime="{{LAST_CHECKED_ISO}}">{{LAST_CHECKED}}</time>, owners have posted {{COUNTS_SENTENCE}}.</p>
-
-    <h2>Questions</h2>
-    <h3>Is this run by Suntide Island Beach Club?</h3>
-    <p>No. This is an unofficial tool made by an owner. It is not run by Suntide Island Beach Club, and it does not overlap with the Suntide Office's own listings.</p>
-    <h3>What does this tool do?</h3>
-    <p>It lists weeks that owners have posted for sale or rent in the Suntide Owners Group on Facebook, so you can find a unit and week that fits, then message the owner directly.</p>
-    <h3>Why are there no prices or years listed?</h3>
-    <p>A week for sale is owned every year, and a week for rent shows the next time it comes up. Price is worked out directly with the owner on Facebook, so none is listed here.</p>
-    <h3>How do I contact an owner?</h3>
-    <p>Each listing has a Message button that opens Facebook Messenger with that owner.</p>
-
-    <div class="fine">
-      <p>Suntide Island Beach Club is at <a href="https://www.google.com/maps/search/?api=1&amp;query=850+Benjamin+Franklin+Drive+Sarasota+FL+34236" target="_blank" rel="noopener">850 Benjamin Franklin Drive, Sarasota, Florida 34236</a>, on Lido Key.</p>
-      <p>Not affiliated with or overlapping Suntide Office listings.</p>
-      <p>Made by <a href="https://github.com/ryanbuckner">CADISCO</a></p>
-    </div>
-  </main>
 
   <noscript>
     <p style="padding:1rem 1.25rem;margin:0">This tool needs JavaScript to list weeks.</p>
@@ -197,8 +130,6 @@
       params.set("host", "gh");
       frame.src = APP_URL + "?" + params.toString();
       frame.hidden = false;
-    } else {
-      document.getElementById("coming-soon").hidden = false;
     }
 
     // messages from the app: filter changes and analytics-style events
