@@ -1,0 +1,27 @@
+{
+  "name": "Suntide weeks for sale and for rent by owner",
+  "short_name": "Suntide Weeks",
+  "description": "Find weeks Suntide Island Beach Club owners have posted for sale or rent on Facebook.",
+  "start_url": "/suntide-listings-by-owner/",
+  "scope": "/suntide-listings-by-owner/",
+  "display": "standalone",
+  "background_color": "#f4efe4",
+  "theme_color": "#f4efe4",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
