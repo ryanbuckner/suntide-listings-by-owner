@@ -17,6 +17,19 @@ async function main() {
   const appUrl = (await readFile("data/app_url.txt", "utf8")).trim();
   if (!appUrl) console.warn("data/app_url.txt is empty: the page will show a coming-soon message instead of the tool.");
 
+  // Google Analytics: data/ga_id.txt holds the GA4 Measurement ID. Empty means no tag on the page.
+  const gaId = (await readFile("data/ga_id.txt", "utf8")).trim();
+  if (gaId && !/^G-[A-Z0-9]+$/.test(gaId)) throw new Error("data/ga_id.txt is not a GA4 Measurement ID: " + gaId);
+  if (!gaId) console.warn("data/ga_id.txt is empty: the page will not send anything to Google Analytics.");
+  const analyticsTag = !gaId ? "" : `<!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=${gaId}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "${gaId}");
+  </script>`;
+
   const now = new Date();
   const updated = new Date(totals.updatedIso);
   const checked = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric" })
@@ -29,6 +42,7 @@ async function main() {
 
   let html = await readFile("index.template.html", "utf8");
   const fill = {
+    ANALYTICS_TAG: analyticsTag,
     APP_URL: JSON.stringify(appUrl).slice(1, -1),
     SALE_COUNT: String(totals.sale),
     RENT_COUNT: String(totals.rent),
@@ -50,7 +64,7 @@ async function main() {
   await writeFile("_site/index.html", html);
   await writeFile("_site/sitemap.xml", sitemap);
   for (const f of ASSETS) await copyFile(f, `_site/${f}`);
-  console.log("Built _site. Counts:", countsSentence, "as of", checked, "| app url set:", !!appUrl);
+  console.log("Built _site. Counts:", countsSentence, "as of", checked, "| app url set:", !!appUrl, "| analytics:", gaId || "off");
 }
 
 main().catch((e) => { console.error(e); process.exit(1); });
